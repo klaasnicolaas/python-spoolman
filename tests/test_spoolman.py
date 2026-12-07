@@ -1,7 +1,7 @@
 """Basic tests for Spoolman."""
 
 import asyncio
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
 import pytest
 from aiohttp import ClientResponse, ClientSession
@@ -64,9 +64,18 @@ async def test_different_scheme(aresponses: ResponsesMockServer) -> None:
             await client._request("test")
 
             # Verify the URL used https scheme
-            assert mock_request.called
-            called_url = str(mock_request.call_args[0][1])
-            assert called_url.startswith("https://")
+            assert mock_request.call_args.args[1].scheme == "https"
+
+
+async def test_positional_arguments() -> None:
+    """Test positional timeout and session arguments still bind correctly."""
+    async with ClientSession() as session:
+        client = Spoolman("192.168.x.x", 7913, 5.0, session)
+        assert client.host == "192.168.x.x"
+        assert client.port == 7913
+        assert client.request_timeout == 5.0
+        assert client.session is session
+        assert client.scheme == "http"
 
 
 async def test_internal_session(aresponses: ResponsesMockServer) -> None:
