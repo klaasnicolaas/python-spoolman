@@ -16,6 +16,7 @@
 [![Build Status][build-shield]][build-url]
 [![Typing Status][typing-shield]][typing-url]
 [![Code Coverage][codecov-shield]][codecov-url]
+[![OpenSSF Scorecard][scorecard-shield]][scorecard-url]
 
 Asynchronous Python client for [Spoolman][spoolman].
 
@@ -84,24 +85,23 @@ By clicking the button below you immediately start a Dev Container in Visual Stu
 
 [![Open in Dev Containers][devcontainer-shield]][devcontainer]
 
-This Python project relies on [Poetry][poetry] as its dependency manager,
+This Python project relies on [uv][uv] as its dependency manager,
 providing comprehensive management and control over project dependencies.
 
 You need at least:
 
-- Python 3.12+
-- [Poetry][poetry-install]
+- Python 3.13+
+- [uv][uv-install]
 
 ### Installation
 
 Install all packages, including all development requirements:
 
 ```bash
-poetry install
+uv sync --locked
 ```
 
-_Poetry creates by default an virtual environment where it installs all
-necessary pip packages_.
+_uv creates a project virtual environment in `.venv` and installs the locked dependencies._
 
 ### Prek
 
@@ -109,13 +109,13 @@ This repository uses the [prek][prek] framework, all changes
 are linted and tested with each commit. To setup the prek check, run:
 
 ```bash
-poetry run prek install
+uv run prek install
 ```
 
 And to run all checks and tests manually, use the following command:
 
 ```bash
-poetry run prek run --all-files
+uv run prek run --all-files
 ```
 
 ### Testing
@@ -123,20 +123,20 @@ poetry run prek run --all-files
 It uses [pytest](https://docs.pytest.org/en/stable/) as the test framework. To run the tests:
 
 ```bash
-poetry run pytest
+uv run pytest
 ```
 
 To update the [syrupy](https://github.com/tophat/syrupy) snapshot tests:
 
 ```bash
-poetry run pytest --snapshot-update
+uv run pytest --snapshot-update
 ```
 
 ## License
 
 MIT License
 
-Copyright (c) 2024-2025 Klaas Schoute
+Copyright (c) 2024-2026 Klaas Schoute
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -173,7 +173,7 @@ SOFTWARE.
 [downloads-url]: https://pypistats.org/packages/spoolman
 [last-commit-shield]: https://img.shields.io/github/last-commit/klaasnicolaas/python-spoolman.svg
 [license-shield]: https://img.shields.io/github/license/klaasnicolaas/python-spoolman.svg
-[maintenance-shield]: https://img.shields.io/maintenance/yes/2025.svg
+[maintenance-shield]: https://img.shields.io/maintenance/yes/2026.svg
 [project-stage-shield]: https://img.shields.io/badge/project%20stage-experimental-yellow.svg
 [pypi]: https://pypi.org/project/spoolman/
 [python-versions-shield]: https://img.shields.io/pypi/pyversions/spoolman
@@ -182,6 +182,8 @@ SOFTWARE.
 [typing-shield]: https://github.com/klaasnicolaas/python-spoolman/actions/workflows/typing.yaml/badge.svg
 [typing-url]: https://github.com/klaasnicolaas/python-spoolman/actions/workflows/typing.yaml
 
-[poetry-install]: https://python-poetry.org/docs/#installation
-[poetry]: https://python-poetry.org
+[uv-install]: https://docs.astral.sh/uv/getting-started/installation/
+[uv]: https://docs.astral.sh/uv/
 [prek]: https://github.com/j178/prek
+[scorecard-shield]: https://api.scorecard.dev/projects/github.com/klaasnicolaas/python-spoolman/badge
+[scorecard-url]: https://scorecard.dev/viewer/?uri=github.com/klaasnicolaas/python-spoolman
