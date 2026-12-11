@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import socket
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from importlib import metadata
 from typing import Any, Self
 
@@ -24,6 +24,7 @@ class Spoolman:
 
     host: str
     port: int = 7912
+    scheme: str = field(default="http", kw_only=True)
 
     request_timeout: float = 10.0
     session: ClientSession | None = None
@@ -58,7 +59,7 @@ class Spoolman:
 
         """
         url = URL.build(
-            scheme="http",
+            scheme=self.scheme,
             host=self.host,
             port=int(self.port),
             path="/api/v1/",
