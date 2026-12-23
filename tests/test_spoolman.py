@@ -3,7 +3,8 @@
 import asyncio
 
 import pytest
-from aiohttp import ClientResponse, ClientSession
+from aiohttp import ClientSession
+from aiohttp.web import BaseRequest
 from aresponses import Response, ResponsesMockServer
 
 from spoolman import Spoolman
@@ -62,7 +63,7 @@ async def test_timeout(aresponses: ResponsesMockServer) -> None:
     """Test request timeout is handled correctly."""
 
     # Faking a timeout by sleeping
-    async def reponse_handler(_: ClientResponse) -> Response:
+    async def reponse_handler(_: BaseRequest) -> Response:
         await asyncio.sleep(0.2)
         return aresponses.Response(
             body="Goodmorning!",
